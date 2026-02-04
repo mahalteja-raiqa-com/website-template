@@ -1,0 +1,766 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   MEN'S HEALTH DESIGN SYSTEM
+   Professional, Scalable, Modern
+   ============================================ */
+
+@layer base {
+  /* ============================================
+     🎨 SINGLE SOURCE OF TRUTH FOR ALL COLORS
+     ⚡ Update colors ONLY HERE - Everything else auto-updates!
+     ============================================ */
+  :root {
+    /* ============================================
+       PRIMARY PALETTE - Core Identity
+       ============================================ */
+    --color-primary: #76C1FA;           /* Sky Blue - Main identity color */
+    --color-primary-light: #A8DBFF;     /* Lighter variant for hover states */
+    --color-primary-dark: #4A9DE3;      /* Darker variant for active states */
+    --color-primary-rgb: 118, 193, 250; /* RGB values for opacity support */
+
+    /* ============================================
+       SECONDARY PALETTE - Supporting Hues
+       ============================================ */
+    --color-secondary-1: #204ED3;           /* Royal Blue - Elevated accents */
+    --color-secondary-1-rgb: 32, 78, 211;   /* RGB values for opacity support */
+    --color-secondary-2: #04113E;           /* Midnight Navy - Deep surfaces */
+    --color-secondary-2-rgb: 4, 17, 62;     /* RGB values for opacity support */
+
+    /* ============================================
+       BRAND FOUNDATION - Backgrounds & Text
+       ============================================ */
+    --color-base-light: #0A0A0A;        /* Obsidian - Application background */
+    --color-base-dark: #FFFFFF;         /* Pure White - Primary text */
+    --color-text-primary: #FFFFFF;      /* Headline & primary copy */
+    --color-text-secondary: #9C9C9C;    /* Supporting body copy - Updated */
+
+    /* ============================================
+       CTA & INTERACTIVE - Buttons, Links, Actions
+       ============================================ */
+    --color-cta: #204ED3;               /* Royal Blue - Primary action */
+    --color-cta-hover: #355FF0;         /* Elevated hover */
+    --color-cta-active: #173CB5;        /* Focused / active */
+
+    /* ============================================
+       NEUTRAL SYSTEM - Surfaces & Borders
+       ============================================ */
+    --color-neutral: #222222;           /* Graphite - Structural borders */
+    --color-neutral-dark: #161616;      /* Deep neutral for panels */
+    --color-neutral-light: #2E2E2E;     /* Subtle neutral for fills */
+    --surface-card: #111111;            /* Elevated card background */
+    --surface-overlay: rgba(10, 10, 10, 0.85); /* Overlay surface */
+    --border-strong: #222222;
+    --border-subtle: #2E2E2E;
+
+    /* ============================================
+       STATUS COLORS - Feedback & Notifications
+       ============================================ */
+    --color-success: #48C774;           /* Green - Success states */
+    --color-warning: #FFB84D;           /* Orange - Warning states */
+    --color-error: #E74C3C;             /* Red - Error states */
+    --color-info: #76C1FA;              /* Info states harmonised with primary */
+
+    /* ============================================
+       TYPOGRAPHY SYSTEM
+       Inter: Unified Typeface
+       ============================================ */
+
+    /* Font Families */
+    --font-heading: var(--font-inter), sans-serif;
+    --font-body: var(--font-inter), sans-serif;
+    --font-mono: var(--font-inter), sans-serif;
+
+    /* Font Sizes - Mobile First (Base 16px) */
+    --font-size-xs: 0.75rem;      /* 12px */
+    --font-size-sm: 0.875rem;     /* 14px */
+    --font-size-base: 1rem;       /* 16px */
+    --font-size-lg: 1.125rem;     /* 18px */
+    --font-size-xl: 1.25rem;      /* 20px */
+    --font-size-2xl: 1.5rem;      /* 24px */
+    --font-size-3xl: 1.875rem;    /* 30px */
+    --font-size-4xl: 2.25rem;     /* 36px */
+    --font-size-5xl: 3rem;        /* 48px */
+    --font-size-6xl: 3.75rem;     /* 60px */
+    --font-size-7xl: 4.5rem;      /* 72px */
+
+    /* Font Weights */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Line Heights */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+    --line-height-loose: 2;
+
+    /* Letter Spacing */
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+    --letter-spacing-wider: 0.05em;
+
+    /* ============================================
+       SPACING SYSTEM (8px base)
+       ============================================ */
+    --space-0: 0;
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-16: 4rem;     /* 64px */
+    --space-20: 5rem;     /* 80px */
+    --space-24: 6rem;     /* 96px */
+    --space-32: 8rem;     /* 128px */
+
+    /* ============================================
+       LAYOUT SYSTEM
+       ============================================ */
+    --container-xs: 20rem;      /* 320px */
+    --container-sm: 24rem;      /* 384px */
+    --container-md: 28rem;      /* 448px */
+    --container-lg: 32rem;      /* 512px */
+    --container-xl: 36rem;      /* 576px */
+    --container-2xl: 42rem;     /* 672px */
+    --container-3xl: 48rem;     /* 768px */
+    --container-4xl: 56rem;     /* 896px */
+    --container-5xl: 64rem;     /* 1024px */
+    --container-6xl: 72rem;     /* 1152px */
+    --container-7xl: 80rem;     /* 1280px */
+    --container-full: 90rem;    /* 1440px */
+
+    /* ============================================
+       BORDER & RADIUS
+       ============================================ */
+    --border-radius-sm: 0.25rem;   /* 4px */
+    --border-radius-md: 0.5rem;    /* 8px */
+    --border-radius-lg: 0.75rem;   /* 12px */
+    --border-radius-xl: 1rem;      /* 16px */
+    --border-radius-2xl: 1.5rem;   /* 24px */
+    --border-radius-full: 9999px;
+
+    --border-width-thin: 1px;
+    --border-width-medium: 2px;
+    --border-width-thick: 4px;
+
+    /* ============================================
+       SHADOWS
+       ============================================ */
+    --shadow-xs: 0 1px 2px 0 rgba(12, 12, 12, 0.4);
+    --shadow-sm: 0 1px 3px 0 rgba(12, 12, 12, 0.5), 0 1px 2px -1px rgba(12, 12, 12, 0.45);
+    --shadow-md: 0 6px 16px -4px rgba(10, 10, 10, 0.55), 0 3px 8px -3px rgba(10, 10, 10, 0.45);
+    --shadow-lg: 0 20px 40px -15px rgba(8, 8, 8, 0.65), 0 12px 24px -12px rgba(8, 8, 8, 0.6);
+    --shadow-xl: 0 30px 60px -20px rgba(8, 8, 8, 0.7), 0 18px 36px -16px rgba(8, 8, 8, 0.65);
+    --shadow-2xl: 0 45px 80px -25px rgba(6, 6, 6, 0.75);
+
+    /* ============================================
+       TRANSITIONS
+       ============================================ */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slower: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Easing functions */
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ============================================
+       Z-INDEX SCALE
+       ============================================ */
+    --z-base: 0;
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+
+    /* ============================================
+       GRADIENT TOKENS
+       ============================================ */
+    --gradient-text-primary: linear-gradient(90deg, #FFFFFF 0%, #76C1FA 100%);
+    --gradient-border-primary: radial-gradient(25% 50% at 38.7% 88.7%, rgba(112, 190, 250, 0.95) 0%, rgba(171, 171, 171, 0) 100%);
+    --gradient-radial-background: radial-gradient(50% 25% at 50% 0%, #76c1fa2c 0%, #76c1fa22 36.4865%, #0D0D0D00 100%);
+    --gradient-radial-right-background: radial-gradient(50% 25% at 0% 50%, #76c1fa2c 0%, #76c1fa22 0.4865%, #0D0D0D00 100%);
+  }
+  
+  /* ============================================
+     DARK MODE (Optional)
+     ============================================ */
+  .dark {
+    --color-base-light: #F5F8FF;
+    --color-base-dark: #0B0B0E;
+    --color-text-primary: #0B0B0E;
+    --color-text-secondary: #4A4A4A;
+    --color-secondary-1: #AFC6FF;
+    --color-secondary-1-rgb: 175, 198, 255;
+    --color-neutral: #D7DAE2;
+    --color-neutral-light: #E5E8F0;
+    --color-neutral-dark: #B0B6C4;
+    --surface-card: #FFFFFF;
+    --surface-overlay: rgba(255, 255, 255, 0.85);
+    --border-strong: #C8CCDA;
+    --border-subtle: #E1E6F2;
+  }
+}
+
+@layer base {
+  /* ============================================
+     BASE STYLES
+     ============================================ */
+  * {
+    @apply border-brand-neutral;
+  }
+  
+  html {
+    @apply scroll-smooth antialiased;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-[var(--color-base-light)];
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    /* background-image: var(--gradient-radial-background); */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  
+  /* ============================================
+     TYPOGRAPHY ELEMENTS
+     ============================================ */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+  
+  h1 {
+    font-size: var(--font-size-5xl);
+  }
+  
+  h2 {
+    font-size: var(--font-size-4xl);
+  }
+  
+  h3 {
+    font-size: var(--font-size-3xl);
+  }
+  
+  h4 {
+    font-size: var(--font-size-2xl);
+  }
+  
+  h5 {
+    font-size: var(--font-size-xl);
+  }
+  
+  h6 {
+    font-size: var(--font-size-lg);
+  }
+  
+  p {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+  
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  
+  a:hover {
+    color: var(--color-cta-hover);
+  }
+
+  a:focus-visible {
+    outline: none;
+    color: var(--color-cta-hover);
+    text-decoration: underline;
+  }
+  
+  /* ============================================
+     PERFORMANCE OPTIMIZATIONS
+     ============================================ */
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    will-change: transform;
+  }
+  
+  .optimize-animation {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+  }
+
+  .content-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+  }
+}
+.large-container {
+  min-height: calc(100vh - 80px);
+}
+
+@media (min-width: 1560px) {
+  .large-container {
+    height: 900px !important;
+    min-height: unset !important;
+  }
+}
+
+@layer components {
+  /* ============================================
+     COMPONENT UTILITIES
+     ============================================ */
+  
+  /* Container */
+  .container-custom {
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+  
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+    letter-spacing: var(--letter-spacing-tight);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-3) var(--space-6);
+    border: 1px solid var(--border-subtle);
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    min-height: 3rem;
+    isolation: isolate;
+    text-decoration: none;
+  }
+
+  .btn:focus-visible {
+    outline: none;
+    border-color: var(--color-cta-hover);
+    box-shadow: 0 0 0 2px rgba(118, 193, 250, 0.25);
+  }
+
+  .btn-primary {
+    background-color: #0F0F0F;
+    border-color: var(--border-strong);
+    color: var(--color-text-primary);
+  }
+
+  .btn-primary:hover {
+    border-color: var(--color-cta);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary-shadow {
+    box-shadow: 0 0 2px 0.5px rgba(118, 193, 250, 0.75);
+  }
+
+  .btn-primary-shadow:hover {
+    box-shadow: 0 0 8px 2px rgba(118, 193, 250, 0.45);
+  }
+
+  .btn-primary-animated {
+    border-color: transparent;
+    background-color: #0F0F0F;
+  }
+
+  .btn-primary-animated::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--gradient-border-primary);
+    transform-origin: center;
+    animation: border-orbit 6s linear infinite;
+    pointer-events: none;
+    opacity: 0.85;
+    z-index: 0;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+
+  .btn-primary-animated > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-secondary {
+    background-color: #161616;
+    border-color: var(--border-subtle);
+    color: var(--color-text-secondary);
+  }
+
+  .btn-secondary:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-cta);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-cta);
+    color: var(--color-text-primary);
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .btn-primary {
+      background-image: var(--gradient-text-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+  
+  /* Cards */
+  .card {
+    background-color: var(--surface-card);
+    border-radius: var(--border-radius-xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-subtle);
+    transition: all var(--transition-base);
+    color: var(--color-text-primary);
+  }
+  
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+  
+  /* Sections */
+  .section {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+  }
+  
+  /* Typography Utilities */
+  .text-heading {
+    font-family: var(--font-heading);
+  }
+  
+  .text-body {
+    font-family: var(--font-body);
+  }
+  
+  .text-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@layer utilities {
+  /* ============================================
+     UTILITY CLASSES
+     ============================================ */
+  
+  /* Text tokens */
+  .text-primary {
+    color: var(--color-text-primary);
+  }
+
+  .text-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  /* Surface tokens */
+  .bg-surface-card {
+    background-color: var(--surface-card);
+  }
+
+  .bg-radial-accent {
+    background: var(--gradient-radial-background);
+  }
+
+  .border-strong {
+    border-color: var(--border-strong);
+  }
+
+  .border-subtle {
+    border-color: var(--border-subtle);
+  }
+
+  /* Animations */
+  .lazy-load-image {
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .lazy-load-image.loaded {
+    opacity: 1;
+  }
+
+  .use-transform {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .animate-on-scroll.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scrollbar */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR - DARK THEME
+   ============================================ */
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-base-light); /* #0A0A0A - Dark background */
+  border-left: 1px solid var(--color-neutral); /* Subtle border */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral); /* #222222 - Graphite */
+  border-radius: 6px;
+  border: 2px solid var(--color-base-light); /* Creates padding effect */
+  transition: background var(--transition-base);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neutral-light); /* #2E2E2E - Lighter on hover */
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-primary); /* #76C1FA - Primary color when dragging */
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-base-light); /* Match track color */
+}
+
+/* Firefox */
+* {
+  /* scrollbar-width: thin; */
+  scrollbar-color: var(--color-neutral) var(--color-base-light);
+}
+
+/* Optional: Smooth scrollbar for better UX */
+html {
+  scrollbar-gutter: stable;
+}
+
+@layer utilities {
+  /* Gradient Backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-cta) 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, var(--color-secondary-1) 0%, var(--color-secondary-2) 100%);
+  }
+
+  /* Text Gradients */
+  .text-gradient {
+    color: var(--color-text-primary);
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .text-gradient {
+      background: var(--gradient-text-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+@keyframes border-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes infinite-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-400px * 4 - 1.5rem * 4));
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 30s linear infinite;
+}
+
+.group:hover .animate-infinite-scroll {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   RESPONSIVE TYPOGRAPHY
+   Desktop adjustments
+   ============================================ */
+@media (min-width: 768px) {
+  :root {
+    --font-size-5xl: 4rem;     /* 64px */
+    --font-size-6xl: 5rem;     /* 80px */
+    --font-size-7xl: 6rem;     /* 96px */
+  }
+}
+
+/* ============================================
+   LEGACY COMPATIBILITY
+   (Remove these after migration)
+   ============================================ */
+.ellipse-background {
+  position: relative;
+}
+
+.border-gradient {
+  border: 1px solid transparent;
+  background: 
+    linear-gradient(white, white) padding-box,
+    linear-gradient(to bottom right, var(--color-primary), var(--color-cta)) border-box;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+@keyframes scroll-reverse {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-scroll-reverse {
+  animation: scroll-reverse 30s linear infinite;
+  will-change: transform;
+}
+
+/* ============================================
+   BLOG POST STYLING
+   ============================================ */
+.blog-content {
+  line-height: 1.8;
+}
+
+.blog-content ul {
+  margin: 1.5rem 0;
+}
+
+.blog-content ul li {
+  margin: 0.75rem 0;
+  line-height: 1.8;
+  display: list-item;
+}
+
+.blog-content p {
+  margin-bottom: 1.5rem;
+}
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.blog-content h1:first-child,
+.blog-content h2:first-child,
+.blog-content h3:first-child {
+  margin-top: 0;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

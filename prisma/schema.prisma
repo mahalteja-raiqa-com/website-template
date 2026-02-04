@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model contact_raiqalabs_healthcare {
+  id        String   @id
+  name      String?
+  email     String
+  phone     String?
+  message   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+
+  @@index([createdAt])
+  @@index([email])
+}
+
+    model ContactRaiqalabsForms { 
+    id String @id @default(uuid()) 
+    fullName String 
+    email String 
+    companyName String @db.VarChar(200)
+    mobileNumber String? 
+    serviceQuery String 
+    challenge String 
+    helpMessage String? 
+    privacyPolicyAgreed Boolean @default(false)
+    createdAt DateTime @default(now()) 
+    updatedAt DateTime @updatedAt 
+    
+    @@index([email]) 
+    @@index([createdAt]) 
+    @@map("contact_raiqalabs_forms") 
+}
